@@ -1,0 +1,29 @@
+# 8 building names (index 0..7)
+AdminBlock
+Library
+CSEBlock
+ECEBlock
+Hostel
+Cafeteria
+Auditorium
+SportsComplex
+# Connections (pairs of indices, undirected)
+0 1
+0 2
+1 2
+1 3
+2 3
+2 4
+3 5
+4 5
+5 6
+6 7
+# Dept parent list (-1=root)
+-1
+0
+0
+1
+1
+1
+2
+2

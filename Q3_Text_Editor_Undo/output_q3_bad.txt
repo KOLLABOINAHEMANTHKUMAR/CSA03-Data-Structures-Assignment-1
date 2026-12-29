@@ -1,0 +1,5 @@
+﻿Command: gcc -std=c99 -Wall -Wextra -c bad.c -o bad.o
+bad.c: In function 'main':
+bad.c:7:33: error: dereferencing pointer to incomplete type
+     printf("Top index = %d\n", s->top);
+                                 ^

@@ -1,0 +1,12 @@
+101 Arun B 2 45.00
+102 Priya L 1 80.50
+103 Karthik D 1 75.00
+101 Arun L 1 80.50
+104 Divya B 3 45.00
+102 Priya D 2 75.00
+105 Vikram L 2 80.50
+103 Karthik B 1 45.00
+106 Sneha D 1 75.00
+104 Divya L 1 80.50
+105 Vikram B 2 45.00
+107 Meena D 2 75.00

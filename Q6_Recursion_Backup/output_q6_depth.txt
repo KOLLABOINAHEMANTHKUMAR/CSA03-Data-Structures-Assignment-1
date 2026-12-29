@@ -1,0 +1,13 @@
+﻿Stack Depth Tests (Windows default stack size ~2 MB):
+-O0 | rec  | n=  10000 | PASS  | OK mode=rec n=10000 sum=50005000
+-O0 | rec  | n= 100000 | CRASH | ExitCode=-1073741571 (0xC00000FD)
+-O0 | rec  | n= 500000 | CRASH | ExitCode=-1073741571 (0xC00000FD)
+-O0 | rec  | n=1000000 | CRASH | ExitCode=-1073741571 (0xC00000FD)
+-O0 | tail | n=  10000 | PASS  | OK mode=tail n=10000 sum=50005000
+-O0 | tail | n= 100000 | CRASH | ExitCode=-1073741571 (0xC00000FD)
+-O0 | tail | n= 500000 | CRASH | ExitCode=-1073741571 (0xC00000FD)
+-O0 | tail | n=1000000 | CRASH | ExitCode=-1073741571 (0xC00000FD)
+-O2 | tail | n=  10000 | PASS  | OK mode=tail n=10000 sum=50005000
+-O2 | tail | n= 100000 | PASS  | OK mode=tail n=100000 sum=5000050000
+-O2 | tail | n= 500000 | PASS  | OK mode=tail n=500000 sum=125000250000
+-O2 | tail | n=1000000 | PASS  | OK mode=tail n=1000000 sum=500000500000

@@ -1,0 +1,89 @@
+﻿============================================================
+Q5: Arrays - Cinema Seat Booking & Sparse Fault Grid
+============================================================
+
+[TASK 1] 1-D Waiting List Operations (from waiting.txt):
+  Initial: [101, 102, 103, 104, 105, 106]
+  Insert 999 at pos 2 -> shifts = 4
+  After insert: [101, 102, 999, 103, 104, 105, 106]
+  Delete pos 1 (val=102) -> shifts = 5
+  After delete: [101, 999, 103, 104, 105, 106]
+  Linear search for 105 -> index = 4, comparisons = 5
+  In-place reverse -> swaps = 3
+  After reverse: [106, 105, 104, 103, 999, 101]
+
+[TASK 2] 2-D Seat Matrix (from seats.txt):
+  Seat Matrix (4x5) & Row Totals:
+    Row 0: 1 0 1 1 0 | total = 3
+    Row 1: 0 0 1 0 1 | total = 2
+    Row 2: 1 1 1 0 0 | total = 3
+    Row 3: 0 1 0 1 1 | total = 3
+  Column Totals: 2 2 3 2 2 
+  Transpose (5x4):
+    Row 0: 1 0 1 0 
+    Row 1: 0 0 1 1 
+    Row 2: 1 1 1 0 
+    Row 3: 1 0 0 1 
+    Row 4: 0 1 0 1 
+
+[TASK 4] Sparse Matrix Triplet Representation (from grid.txt):
+  Header: (6, 6, 6)
+  Original Triplets      | Transposed Triplets
+  ( 0,  2,  5)           | ( 0,  2,  3)
+  ( 1,  4,  9)           | ( 1,  5,  8)
+  ( 2,  0,  3)           | ( 2,  0,  5)
+  ( 3,  3,  7)           | ( 3,  3,  7)
+  ( 4,  5,  2)           | ( 4,  1,  9)
+  ( 5,  1,  8)           | ( 5,  4,  2)
+  Reconstructed Full Matrix (6x6):
+     0  0  5  0  0  0 
+     0  0  0  0  9  0 
+     3  0  0  0  0  0 
+     0  0  0  7  0  0 
+     0  0  0  0  0  2 
+     0  8  0  0  0  0 
+
+[TASK 9] Address Verification on 6x8 Array (1-based logical bounds, elem=4 bytes):
++--------+------------------+------------------+--------+--------+
+| Cell   |   loc_row Offset |    Actual Offset | loc_col | Match  |
++--------+------------------+------------------+--------+--------+
+| (1,1)  |                0 |                0 |      0 | YES    |
+| (1,8)  |               28 |               28 |    168 | YES    |
+| (2,3)  |               40 |               40 |     52 | YES    |
+| (2,7)  |               56 |               56 |    148 | YES    |
+| (3,4)  |               76 |               76 |     80 | YES    |
+| (4,1)  |               96 |               96 |     12 | YES    |
+| (4,6)  |              116 |              116 |    132 | YES    |
+| (5,5)  |              144 |              144 |    112 | YES    |
+| (6,2)  |              164 |              164 |     44 | YES    |
+| (6,8)  |              188 |              188 |    188 | YES    |
++--------+------------------+------------------+--------+--------+
+
+[TASK 10] 1-D Insertion Shifts vs Formula (n - pos):
++-------+----------+----------+----------+--------+
+|     n | Position | Measured |  Formula | Match  |
++-------+----------+----------+----------+--------+
+|  1000 | Index 0  |     1000 |     1000 | YES    |
+|  1000 | Middle   |      500 |      500 | YES    |
+|  1000 | End      |        0 |        0 | YES    |
+| 10000 | Index 0  |    10000 |    10000 | YES    |
+| 10000 | Middle   |     5000 |     5000 | YES    |
+| 10000 | End      |        0 |        0 | YES    |
++-------+----------+----------+----------+--------+
+
+[TASK 11] 4096x4096 int Array Traversal (64 MB, 5 runs each):
+  Row-major runs (ms): 11.00, 17.00, 10.00, 16.00, 12.00
+  Col-major runs (ms): 552.00, 528.00, 505.00, 548.00, 562.00
+  Mean Row-Major = 13.20 ms | Mean Col-Major = 539.00 ms | Slowdown = 40.83x
+
+[TASK 12] 100x100 Sparse vs Full Matrix (sizeof(int)=4, sizeof(Triplet)=12):
++---------+-----+------------+--------------+-----------------+-----------------+--------------+
+| Density | nnz | Full Bytes |   Triplet B* |    Full Tr (us) |    Trip Tr (us) | Smaller      |
++---------+-----+------------+--------------+-----------------+-----------------+--------------+
+|     1%  |  100|      40000 |         1212 |            4.00 |           16.00 | Triplet      |
+|     5%  |  500|      40000 |         6012 |           16.00 |            0.00 | Triplet      |
+|    10%  | 1000|      40000 |        12012 |           20.00 |            0.00 | Triplet      |
+|    30%  | 3000|      40000 |        36012 |           12.00 |           16.00 | Triplet      |
+|    40%  | 4000|      40000 |        48012 |           12.00 |           14.00 | Full         |
++---------+-----+------------+--------------+-----------------+-----------------+--------------+
+  *Triplet Bytes = (nnz + 1) * sizeof(Triplet) including header triplet. Break-even: 3*(nnz+1) < 10000 => nnz < 3333 (33.33%).

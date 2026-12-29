@@ -1,0 +1,7 @@
+*.exe
+*.o
+reports_html/
+Q1_Hostel_Mess_Billing/edge_*.txt
+Q1_Hostel_Mess_Billing/mess_10.txt
+Q1_Hostel_Mess_Billing/mess_1000.txt
+Q1_Hostel_Mess_Billing/mess_10000.txt

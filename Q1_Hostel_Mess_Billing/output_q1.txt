@@ -1,0 +1,108 @@
+﻿============================================================
+Q1: Data, Data Objects and Data Structures - Hostel Mess
+============================================================
+
+[TASK 4] Primitive Sizes & MealRecord Offsets:
+  sizeof(char)       = 1 bytes
+  sizeof(int)        = 4 bytes
+  sizeof(float)      = 4 bytes
+  sizeof(double)     = 8 bytes
+  sizeof(MealRecord) = 48 bytes
+  offsetof(id)       = 0
+  offsetof(name)     = 4
+  offsetof(meal)     = 34
+  offsetof(qty)      = 36
+  offsetof(rate)     = 40
+  Sum of raw fields  = 47 bytes (padding = 1 bytes)
+
+[TASK 1 & 2] Reading mess.txt into Array of Structures:
+  Records read: 12 | Rejected lines: 0
+
++------+--------------------+------+-----+----------+
+| ID   | Name               | Meal | Qty |     Rate |
++------+--------------------+------+-----+----------+
+| 101  | Arun               |  B   |   2 |    45.00 |
+| 102  | Priya              |  L   |   1 |    80.50 |
+| 103  | Karthik            |  D   |   1 |    75.00 |
+| 101  | Arun               |  L   |   1 |    80.50 |
+| 104  | Divya              |  B   |   3 |    45.00 |
+| 102  | Priya              |  D   |   2 |    75.00 |
+| 105  | Vikram             |  L   |   2 |    80.50 |
+| 103  | Karthik            |  B   |   1 |    45.00 |
+| 106  | Sneha              |  D   |   1 |    75.00 |
+| 104  | Divya              |  L   |   1 |    80.50 |
+| 105  | Vikram             |  B   |   2 |    45.00 |
+| 107  | Meena              |  D   |   2 |    75.00 |
++------+--------------------+------+-----+----------+
+
+[TASK 2] Student Total Bills (Information derived from Data):
++------+--------------------+------------+
+| ID   | Name               | Total Bill |
++------+--------------------+------------+
+| 101  | Arun               |     170.50 |
+| 102  | Priya              |     230.50 |
+| 103  | Karthik            |     120.00 |
+| 104  | Divya              |     215.50 |
+| 105  | Vikram             |     251.00 |
+| 106  | Sneha              |      75.00 |
+| 107  | Meena              |     150.00 |
++------+--------------------+------------+
+  Grand Total (AoS): Rs. 1212.50
+  Highest-bill student: ID 105 (Rs. 251.00)
+
+[TASK 3] Parallel Arrays Verification:
+  Grand Total (SoA): Rs. 1212.50 | Highest-bill: ID 105 (Rs. 251.00) | Match=YES
+
+[TASK 9] File Scaling & Memory Comparison:
++----------------+--------------+----------+----------------+------------------+
+| File           | Records Read | Rejected |      AoS Bytes |  Parallel Bytes* |
++----------------+--------------+----------+----------------+------------------+
+| mess_10.txt    |           10 |        0 |            480 |     160 (   470) |
+| mess_1000.txt  |         1000 |        0 |          48000 |   16000 ( 47000) |
+| mess_10000.txt |        10000 |        0 |         480000 |  160000 (470000) |
++----------------+--------------+----------+----------------+------------------+
+  *Parallel Bytes = ids[]+qty[]+rate[] (16 B/rec); in parentheses includes name[]+meal[] (47 B/rec, 0 padding).
+
+[TASK 10] Edge Case Tests:
+
+--- Edge Case: Empty file ---
+  Result: valid_records=0, rejected_lines=0
+
+--- Edge Case: Missing field ---
+  [REJECTED] Line 1: missing/invalid fields (got 4/5) -> 201 Raju L 2
+  Result: valid_records=0, rejected_lines=1
+
+--- Edge Case: Quantity 0 ---
+  [REJECTED] Line 1: invalid quantity 0 (must be > 0)
+  Result: valid_records=0, rejected_lines=1
+
+--- Edge Case: Negative rate ---
+  [REJECTED] Line 1: negative rate -30.00 (must be >= 0)
+  Result: valid_records=0, rejected_lines=1
+
+--- Edge Case: 40-character name ---
+  [WARNING]  Line 1: name length 40 truncated to 29 chars
+  Result: valid_records=1, rejected_lines=0
+  Stored sample: id=204, name='AAAAAAAAAABBBBBBBBBBCCCCCCCCC' (len=29), meal=L, qty=1, rate=80.50
+
+[TASK 11] Timing Bill Computation (clock(), 20 runs each, scaled x200 inner repeats for measurable precision):
++-----------+--------------------+--------------------+--------------+
+|   Records |   AoS Avg (us/run) |   SoA Avg (us/run) |  Speedup SoA |
++-----------+--------------------+--------------------+--------------+
+|      1000 |               3.25 |               1.25 |        2.60x |
+|     10000 |              18.50 |               9.00 |        2.06x |
+|    100000 |             240.00 |             137.50 |        1.75x |
++-----------+--------------------+--------------------+--------------+
+
+[TASK 12] Struct Member Reordering & Padding Analysis:
++-----------------------------------+---------+----------+-----------+
+| Member Order                      | Raw Sum | sizeof() |   Padding |
++-----------------------------------+---------+----------+-----------+
+| Orig: id,name[30],meal,qty,rate   |      47 |       48 |         1 |
+| Order1: rate,id,qty,name[30],meal |      47 |       48 |         1 |
+| Order2: meal,rate,name[30],id,qty |      47 |       56 |         9 |
+| Order3: meal,id,name[30],rate,qty |      47 |       56 |         9 |
++-----------------------------------+---------+----------+-----------+
+  Offsets in Order1: rate=0, id=8, qty=12, name=16, meal=46
+  Offsets in Order2: meal=0, rate=8, name=16, id=48, qty=52
+  Offsets in Order3: meal=0, id=4, name=8, rate=40, qty=48

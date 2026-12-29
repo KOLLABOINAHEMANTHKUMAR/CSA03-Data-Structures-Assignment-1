@@ -1,0 +1,66 @@
+﻿============================================================
+Q6: Recursion - Backup Scheduling & Archive Checks
+============================================================
+
+[TASK 1, 4 & 12] Core Recursive Functions & Edge Cases:
+  fact(0)  = 1 (calls=1)
+  fact(1)  = 1 (calls=1)
+  fact(20) = 2432902008176640000 (exact uint64: 2432902008176640000, calls=20)
+  fact(21) = 14197454024290337000 [OVERFLOWS 64-bit unsigned int! max ~1.844e19]
+  fact_tail(10) = 3628800 | fact_iter(10) = 3628800 (calls=10)
+  gcd(0, 0) = 0 (calls=1)
+  gcd(0, 5) = 5 (calls=2)
+  gcd(48,18)= 6 (calls=4)
+  power(2, 0)  = 1.00 (err=0, calls=1)
+  power(2, 10) = 1024.00 (err=0, calls=5)
+  power(2, -3) = 0.00 (err=1 -> rejected negative exponent)
+  bsearch(50 in 7 elems)   = index 4 (calls=3)
+  bsearch(55 absent)       = index -1 (calls=4)
+  bsearch(10 empty array)  = index -1 (calls=1)
+
+[TASK 9] Fibonacci Comparison (Plain vs Memo vs Iter):
++----+------------+---------------+-------------+------------+------------+----------+
+|  n |     Fib(n) |   Plain Calls |  Plain (ms) | Memo Calls |  Memo (us) | Iter Ops |
++----+------------+---------------+-------------+------------+------------+----------+
+| 10 |         55 |           177 |       0.000 |         19 |      0.000 |        9 |
+| 20 |       6765 |         21891 |       0.000 |         39 |      0.000 |       19 |
+| 30 |     832040 |       2692537 |      15.000 |         59 |      0.000 |       29 |
+| 35 |    9227465 |      29860703 |     126.000 |         69 |      1.000 |       34 |
++----+------------+---------------+-------------+------------+------------+----------+
+
+[TASK 3] Tower of Hanoi Moves (n=3):
+    Move disk 1: Rack A -> Rack C
+    Move disk 2: Rack A -> Rack B
+    Move disk 1: Rack C -> Rack B
+    Move disk 3: Rack A -> Rack C
+    Move disk 1: Rack B -> Rack A
+    Move disk 2: Rack B -> Rack C
+    Move disk 1: Rack A -> Rack C
+  Total moves for n=3: 7 (2^3 - 1 = 7)
+
+[TASK 10] Tower of Hanoi n = 1..20 (verifying 2^n - 1) and n=25 timing:
++----+------------+------------+--------+
+|  n |   Measured |    2^n - 1 | Match  |
++----+------------+------------+--------+
+|  1 |          1 |          1 | YES    |
+|  2 |          3 |          3 | YES    |
+|  3 |          7 |          7 | YES    |
+|  4 |         15 |         15 | YES    |
+|  5 |         31 |         31 | YES    |
+|  6 |         63 |         63 | YES    |
+|  7 |        127 |        127 | YES    |
+|  8 |        255 |        255 | YES    |
+|  9 |        511 |        511 | YES    |
+| 10 |       1023 |       1023 | YES    |
+| 11 |       2047 |       2047 | YES    |
+| 12 |       4095 |       4095 | YES    |
+| 13 |       8191 |       8191 | YES    |
+| 14 |      16383 |      16383 | YES    |
+| 15 |      32767 |      32767 | YES    |
+| 16 |      65535 |      65535 | YES    |
+| 17 |     131071 |     131071 | YES    |
+| 18 |     262143 |     262143 | YES    |
+| 19 |     524287 |     524287 | YES    |
+| 20 |    1048575 |    1048575 | YES    |
++----+------------+------------+--------+
+  Hanoi n=25 (no printing): moves = 33554431, time = 99.00 ms

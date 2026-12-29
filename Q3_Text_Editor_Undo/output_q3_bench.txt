@@ -1,0 +1,2 @@
+﻿Doubling (2x) growth   | N=100000 | reallocs=   15 | total_copied=    131068 | avg_time=0.400 ms
+Fixed +10 growth       | N=100000 | reallocs=10000 | total_copied= 499990000 | avg_time=1.600 ms

@@ -1,0 +1,54 @@
+======================================================================
+INFORMAL ADT SPECIFICATION: Queue (Hospital OPD Token Queue)
+======================================================================
+Data Type: Queue<Token> (where Token is an integer token number)
+Ordering:  First-In, First-Out (FIFO)
+State:     Sequence of tokens [t_0, t_1, ..., t_{k-1}], front at t_0,
+           rear at t_{k-1}, count = k, optional capacity N >= 1.
+
+Operations:
+-----------
+1. Create(capacity) -> Queue*
+   Precondition:  capacity >= 1 (for bounded implementations; ignored or
+                  treated as optional advisory limit for unbounded).
+   Postcondition: Returns a newly initialized empty queue Q such that
+                  IsEmpty(Q) == true, Size(Q) == 0, IsFull(Q) == false.
+
+2. Enqueue(Q, token) -> Status (Q_OK or Q_FULL)
+   Precondition:  Q is a valid initialized queue and NOT IsFull(Q).
+   Postcondition: token is appended at the rear of Q; Size(Q) increases
+                  by 1. Returns Q_OK on success, Q_FULL (leaving Q
+                  unchanged) if Q is full, Q_ERR on allocation failure.
+
+3. Dequeue(Q, &out_token) -> Status (Q_OK or Q_EMPTY)
+   Precondition:  Q is a valid initialized queue and NOT IsEmpty(Q).
+   Postcondition: The front token is stored in *out_token and removed
+                  from Q; Size(Q) decreases by 1. Returns Q_OK on
+                  success, Q_EMPTY (leaving Q unchanged) if Q is empty.
+
+4. Front(Q, &out_token) -> Status (Q_OK or Q_EMPTY)
+   Precondition:  Q is a valid initialized queue and NOT IsEmpty(Q).
+   Postcondition: The front token is stored in *out_token; Q and its
+                  Size(Q) remain unchanged. Returns Q_EMPTY if empty.
+
+5. IsEmpty(Q) -> bool (1 or 0)
+   Precondition:  Q is a valid initialized queue.
+   Postcondition: Returns 1 iff Size(Q) == 0; Q is unchanged.
+
+6. IsFull(Q) -> bool (1 or 0)
+   Precondition:  Q is a valid initialized queue.
+   Postcondition: Returns 1 iff Size(Q) == capacity (for bounded array);
+                  always returns 0 for unbounded linked-list queue.
+                  Q is unchanged.
+
+7. Size(Q) -> int
+   Precondition:  Q is a valid initialized queue.
+   Postcondition: Returns the number of tokens currently waiting in Q
+                  (0 <= Size(Q) <= capacity when bounded).
+
+Axioms (checked against implementation in driver.c):
+----------------------------------------------------
+A1. IsEmpty(Create()) == 1
+A2. Front(Enqueue(Create(), x)) == x
+A3. Size(Enqueue(Q, x)) == Size(Q) + 1   (when not IsFull(Q))
+A4. Dequeue(Enqueue(Create(), x)) yields x and leaves IsEmpty(Q) == 1

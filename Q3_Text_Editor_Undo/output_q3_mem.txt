@@ -1,0 +1,20 @@
+﻿=== WITH st_destroy() ===
+Summary:
+  Total lines processed : 10000
+  Total pushes          : 8023
+  Successful pops       : 5937
+  Empty-stack pop tries : 2
+  Final stack size      : 2086
+  Check (pushes - pops) : 2086 -> VERIFIED
+  [MEM TRACKER] allocs=2, frees=2, unfreed_blocks=0, leaked_bytes=0
+
+=== WITHOUT st_destroy() (intentional leak) ===
+Summary:
+  Total lines processed : 10000
+  Total pushes          : 8023
+  Successful pops       : 5937
+  Empty-stack pop tries : 2
+  Final stack size      : 2086
+  Check (pushes - pops) : 2086 -> VERIFIED
+  [NOTE] st_destroy() intentionally omitted for Task 10 leak test.
+  [MEM TRACKER] allocs=2, frees=0, unfreed_blocks=2, leaked_bytes=16400

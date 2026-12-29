@@ -1,0 +1,6 @@
+﻿Q3 compile:
+stack.c: 
+main.c: 
+link_arr: 
+stack_linked.c: 
+link_ll: 

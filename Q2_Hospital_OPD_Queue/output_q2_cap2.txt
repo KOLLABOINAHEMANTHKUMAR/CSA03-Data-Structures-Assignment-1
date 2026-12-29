@@ -1,0 +1,31 @@
+﻿============================================================
+Q2: Hospital OPD Token Queue | Circular Array Queue | CAP=2
+============================================================
+
+[TASK 9] Executing 11-operation ops.txt:
++------+----------+--------------------+-------+------+------+
+| Step | Command  | Result             | Front | Rear | Size |
++------+----------+--------------------+-------+------+------+
+|    1 | ENQ 101  | ENQ 101 OK         |     0 |    0 |    1 |
+|    2 | ENQ 102  | ENQ 102 OK         |     0 |    1 |    2 |
+|    3 | ENQ 103  | QUEUE FULL         |     0 |    1 |    2 |
+|    4 | ENQ 104  | QUEUE FULL         |     0 |    1 |    2 |
+|    5 | ENQ 105  | QUEUE FULL         |     0 |    1 |    2 |
+|    6 | ENQ 106  | QUEUE FULL         |     0 |    1 |    2 |
+|    7 | DEQ      | DEQ -> 101         |     1 |    1 |    1 |
+|    8 | DEQ      | DEQ -> 102         |    -1 |   -1 |    0 |
+|    9 | ENQ 106  | ENQ 106 OK         |     0 |    0 |    1 |
+|   10 | ENQ 107  | ENQ 107 OK         |     0 |    1 |    2 |
+|   11 | DEQ      | DEQ -> 106         |     1 |    1 |    1 |
++------+----------+--------------------+-------+------+------+
+
+[TASK 5] Checking ADT Axioms:
+  A1 IsEmpty(Create()) == 1 : PASS
+  A2 Front(Enqueue(Create(), 42)) == 42 : PASS (got 42)
+  A3 Size(Enqueue(Q, 99)) == Size(Q) + 1 : PASS (1 -> 2)
+  A4 Dequeue(Enqueue(Create(), 77)) == 77 & Empty : PASS (out=77, empty=1)
+
+[TASK 10] Edge Cases (Capacity=2):
+  Dequeue on empty: status=-1 (Q_EMPTY)
+  Enqueue 4 items into cap 2: ok=2, full=2
+  After 2 dequeues, Enq 999: status=Q_OK, front=0, rear=0, size=1

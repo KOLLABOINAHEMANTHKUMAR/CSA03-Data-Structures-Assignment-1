@@ -1,0 +1,68 @@
+﻿============================================================
+Q4: Primitive/Non-primitive, Linear/Non-linear - Smart Campus
+============================================================
+
+[TASK 1] Primitive Data Type Sizes & Ranges:
++--------+------+--------------------------+--------------------------+
+| Type   | Size |                      Min |                      Max |
++--------+------+--------------------------+--------------------------+
+| char   |    1 |                     -128 |                      127 |
+| short  |    2 |                   -32768 |                    32767 |
+| int    |    4 |              -2147483648 |               2147483647 |
+| long   |    4 |              -2147483648 |               2147483647 |
+| float  |    4 |               1.175e-038 |               3.403e+038 |
+| double |    8 |               2.225e-308 |               1.798e+308 |
++--------+------+--------------------------+--------------------------+
+
+[TASK 9] Unsigned Wrap-around & Floating-Point Precision:
+  unsigned char 255 + 1         = 0 (wraps mod 2^8 = 256)
+  unsigned int 4294967295 + 1 = 0 (wraps mod 2^32)
+  double: (0.1 + 0.2 == 0.3)    = FALSE (0.1+0.2 = 0.30000000000000004, 0.3 = 0.29999999999999999)
+  float : (0.1f+0.2f == 0.3f)   = TRUE (0.1f+0.2f = 0.3000000119, 0.3f = 0.3000000119)
+
+[TASK 2] 8 Buildings in Linear Structures:
+  Array (index order) : AdminBlock -> Library -> CSEBlock -> ECEBlock -> Hostel -> Cafeteria -> Auditorium -> SportsComplex
+  Linked List (head->): AdminBlock -> Library -> CSEBlock -> ECEBlock -> Hostel -> Cafeteria -> Auditorium -> SportsComplex
+  Stack (LIFO pop)    : SportsComplex -> Auditorium -> Cafeteria -> Hostel -> ECEBlock -> CSEBlock -> Library -> AdminBlock
+  Queue (FIFO deq)    : AdminBlock -> Library -> CSEBlock -> ECEBlock -> Hostel -> Cafeteria -> Auditorium -> SportsComplex
+
+[TASK 3] Non-linear Structures (Graph & Parent-Array Tree):
+  Adjacency Matrix (8x8):
+     0 1 2 3 4 5 6 7 
+  0: 0 1 1 0 0 0 0 0  (AdminBlock)
+  1: 1 0 1 1 0 0 0 0  (Library)
+  2: 1 1 0 1 1 0 0 0  (CSEBlock)
+  3: 0 1 1 0 0 1 0 0  (ECEBlock)
+  4: 0 0 1 0 0 1 0 0  (Hostel)
+  5: 0 0 0 1 1 0 1 0  (Cafeteria)
+  6: 0 0 0 0 0 1 0 1  (Auditorium)
+  7: 0 0 0 0 0 0 1 0  (SportsComplex)
+  Neighbours of CSEBlock (2): AdminBlock, Library, ECEBlock, Hostel
+  Children of Engineering (dept 1): CSE, ECE, AI_DS
+
+[TASK 10] Insertion Shifts (Array) vs Hops (Linked List):
++-------+----------+--------------+------------+
+|     n | Position | Array Shifts |  List Hops |
++-------+----------+--------------+------------+
+|  1000 | Front    |         1000 |          0 |
+|  1000 | Middle   |          500 |        499 |
+|  1000 | End      |            0 |        999 |
+| 10000 | Front    |        10000 |          0 |
+| 10000 | Middle   |         5000 |       4999 |
+| 10000 | End      |            0 |       9999 |
++-------+----------+--------------+------------+
+
+[TASK 11] Traversal Timing (clock(), 10 runs each):
++-----------+--------------------+--------------------+--------------+
+|  Elements |    Array Mean (ms) |     List Mean (ms) |    Ratio L/A |
++-----------+--------------------+--------------------+--------------+
+|    100000 |              0.070 |              1.785 |       25.50x |
+|   1000000 |              0.750 |             25.350 |       33.80x |
++-----------+--------------------+--------------------+--------------+
+
+[TASK 12] Graph Memory for V=100, E=300 (undirected -> 2E=600 list nodes):
+  sizeof(int)      = 4, sizeof(AdjNode*) = 8, sizeof(AdjNode) = 16
+  Adjacency Matrix (int[100][100])           = 40000 bytes
+  Adjacency Matrix (unsigned char[100][100]) = 10000 bytes
+  Adjacency List   (V ptrs + 2E AdjNodes)    = 10400 bytes
+  (If directed E=300 AdjNodes: 5600 bytes)

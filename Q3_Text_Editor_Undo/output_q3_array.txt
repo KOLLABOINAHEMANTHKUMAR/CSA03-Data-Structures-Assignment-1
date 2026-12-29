@@ -1,0 +1,22 @@
+﻿Replaying edits.txt (reporting every 1,000 actions):
++---------+---------+----------+
+| Action# |    Size |      Top |
++---------+---------+----------+
+|    1000 |     226 |     3473 |
+|    2000 |     387 |     9313 |
+|    3000 |     559 |     8489 |
+|    4000 |     792 |     9161 |
+|    5000 |    1005 |     3489 |
+|    6000 |    1123 |     3981 |
+|    7000 |    1333 |     2905 |
+|    8000 |    1550 |     7653 |
+|    9000 |    1813 |     8297 |
+|   10000 |    2086 |     5449 |
++---------+---------+----------+
+Summary:
+  Total lines processed : 10000
+  Total pushes          : 8023
+  Successful pops       : 5937
+  Empty-stack pop tries : 2
+  Final stack size      : 2086
+  Check (pushes - pops) : 2086 -> VERIFIED

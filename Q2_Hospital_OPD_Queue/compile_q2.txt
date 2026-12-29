@@ -1,0 +1,5 @@
+﻿Q2 compile:
+array: 
+linked: 
+cap1: driver.c:122:13: warning: 'benchmark' defined but not used [-Wunused-function]  static void benchmark(void) {              ^
+cap2: driver.c:122:13: warning: 'benchmark' defined but not used [-Wunused-function]  static void benchmark(void) {              ^

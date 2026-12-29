@@ -1,0 +1,38 @@
+﻿============================================================
+Q2: Hospital OPD Token Queue | Linked-List Queue | CAP=5
+============================================================
+
+[TASK 9] Executing 11-operation ops.txt:
++------+----------+--------------------+-------+------+------+
+| Step | Command  | Result             | Front | Rear | Size |
++------+----------+--------------------+-------+------+------+
+|    1 | ENQ 101  | ENQ 101 OK         |     0 |    0 |    1 |
+|    2 | ENQ 102  | ENQ 102 OK         |     0 |    1 |    2 |
+|    3 | ENQ 103  | ENQ 103 OK         |     0 |    2 |    3 |
+|    4 | ENQ 104  | ENQ 104 OK         |     0 |    3 |    4 |
+|    5 | ENQ 105  | ENQ 105 OK         |     0 |    4 |    5 |
+|    6 | ENQ 106  | ENQ 106 OK         |     0 |    5 |    6 |
+|    7 | DEQ      | DEQ -> 101         |     1 |    5 |    5 |
+|    8 | DEQ      | DEQ -> 102         |     2 |    5 |    4 |
+|    9 | ENQ 106  | ENQ 106 OK         |     2 |    6 |    5 |
+|   10 | ENQ 107  | ENQ 107 OK         |     2 |    7 |    6 |
+|   11 | DEQ      | DEQ -> 103         |     3 |    7 |    5 |
++------+----------+--------------------+-------+------+------+
+
+[TASK 5] Checking ADT Axioms:
+  A1 IsEmpty(Create()) == 1 : PASS
+  A2 Front(Enqueue(Create(), 42)) == 42 : PASS (got 42)
+  A3 Size(Enqueue(Q, 99)) == Size(Q) + 1 : PASS (1 -> 2)
+  A4 Dequeue(Enqueue(Create(), 77)) == 77 & Empty : PASS (out=77, empty=1)
+
+[TASK 10] Edge Cases (Capacity=5):
+  Dequeue on empty: status=-1 (Q_EMPTY)
+  Enqueue 7 items into cap 5: ok=7, full=0
+  After 5 dequeues, Enq 999: status=Q_OK, front=5, rear=7, size=3
+
+[TASK 11] Timing Enqueue-Dequeue Pairs (clock(), 5 runs each):
+  Linked-List Queue | 100000 pairs: 10.00 ms, 6.00 ms, 10.00 ms, 10.00 ms, 8.00 ms | Mean = 8.80 ms
+  Linked-List Queue | 1000000 pairs: 61.00 ms, 36.00 ms, 33.00 ms, 35.00 ms, 35.00 ms | Mean = 40.00 ms
+
+[TASK 12] Memory for 1,000 waiting tokens (Linked-List Queue):
+  sizeof(int) = 4, sizeof(void*) = 8 -> total = 16032 bytes

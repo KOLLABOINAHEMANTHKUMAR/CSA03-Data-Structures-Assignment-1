@@ -1,0 +1,3 @@
+﻿Comparing files output_q3_array.txt and OUTPUT_Q3_LINKED.TXT
+FC: no differences encountered
+
